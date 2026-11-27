@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>معمل العطور | ADER</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#100e0b; --bg2:#181510; --card:#1f1b14; --card2:#262116;
+  --gold:#d4af37; --gold2:#f0d060; --txt:#f3ead5; --muted:#a99e83;
+  --line:#332c1e; --danger:#e05d5d; --ok:#7bc47f;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:'Cairo',system-ui,'Segoe UI',Tahoma,sans-serif}
+body{padding-bottom:76px}
+header{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#181510f2,#181510e0);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 14px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h1{font-size:19px;margin:0;font-weight:800;color:var(--gold2);letter-spacing:.3px}
+h1 small{font-size:11px;color:var(--muted);font-weight:600}
+main{max-width:760px;margin:0 auto;padding:12px 12px 20px}
+.banner{background:#2a2312;border:1px solid #4a3d18;color:#e8d48a;font-size:12px;border-radius:10px;padding:8px 10px;margin:10px 0;line-height:1.7}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:60;display:flex;background:#161310f5;border-top:1px solid var(--line);backdrop-filter:blur(8px);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{flex:1;background:none;border:none;color:var(--muted);font-family:inherit;font-size:13px;font-weight:700;padding:10px 0 12px;cursor:pointer;position:relative}
+.tabs button.active{color:var(--gold2)}
+.tabs button .ic{font-size:19px;display:block}
+.tabs button .cnt{position:absolute;top:4px;left:18%;background:var(--gold);color:#171204;font-size:10px;font-weight:800;border-radius:999px;min-width:17px;padding:1px 4px}
+.sec{display:none}.sec.active{display:block}
+input,select,button,textarea{font-family:inherit;font-size:14px}
+input[type=text],input[type=number],select,textarea{background:#0d0b08;border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:9px 10px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
+input[type=range]{accent-color:var(--gold)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer}
+.chip.active{background:var(--gold);color:#171204;border-color:var(--gold)}
+.count{font-size:12px;color:var(--muted);margin:6px 2px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0}
+.mcard .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.mcard .nm{font-weight:800;font-size:15px;line-height:1.5}
+.mcard .nm .ar{color:var(--muted);font-weight:700;font-size:13px}
+.badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.badge{font-size:11px;font-weight:800;border-radius:999px;padding:2px 9px;color:#14100a}
+.badge.note{background:#3a3226;color:#e8d48a;border:1px solid #554a30}
+.mcard .desc{font-size:12px;color:var(--muted);margin-top:6px}
+.mcard .foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.price{font-size:12.5px;font-weight:800;color:var(--gold2)}
+.alertic{color:var(--gold2);font-size:12px}
+.iconbtn{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:10px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.iconbtn.add{background:var(--gold);color:#171204;border-color:var(--gold)}
+.iconbtn:active{transform:scale(.96)}
+.btn{background:var(--gold);color:#171204;border:none;border-radius:12px;padding:11px 16px;font-size:14px;font-weight:800;cursor:pointer;width:100%}
+.btn.ghost{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn.small{width:auto;padding:8px 12px;font-size:13px}
+.row3{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.panel h3{margin:0 0 10px;font-size:14.5px;color:var(--gold2)}
+.frow{display:flex;align-items:center;gap:8px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:6px 0}
+.frow .info{flex:1;min-width:0}
+.frow .info .n{font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frow .info .s{font-size:11px;color:var(--muted)}
+.frow input[type=number]{width:74px;text-align:center;padding:7px 6px}
+.frow .rm{background:none;border:none;color:var(--danger);font-size:17px;cursor:pointer;padding:4px 6px}
+.barwrap{margin:7px 0}
+.barwrap .lbl{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px}
+.barwrap .lbl b{font-size:12px}
+.bar{height:12px;background:#0d0b08;border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px}
+.dom{font-size:13px;font-weight:800;color:var(--gold2);margin-top:8px;line-height:1.8}
+.muted{color:var(--muted);font-size:12px;line-height:1.8}
+.modalbg{position:fixed;inset:0;background:#000a;z-index:100;display:none;align-items:flex-end;justify-content:center}
+.modalbg.show{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--line);border-radius:18px 18px 0 0;width:100%;max-width:760px;padding:16px;max-height:85vh;overflow-y:auto}
+.modal h3{margin:0 0 12px;color:var(--gold2);font-size:15px}
+.modal label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+.pickres{background:#0d0b08;border:1px solid var(--line);border-radius:10px;margin-top:4px;overflow:hidden;display:none}
+.pickres div{padding:9px 10px;font-size:13px;border-bottom:1px solid var(--line);cursor:pointer}
+.pickres div:last-child{border-bottom:none}
+.pickres div:active{background:var(--card2)}
+.toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:var(--gold);color:#171204;font-weight:800;font-size:13px;border-radius:999px;padding:8px 18px;z-index:200;display:none}
+#printArea{display:none}
+.solvtag{font-size:10px;background:#2b3444;color:#9db8e8;border-radius:6px;padding:1px 6px;font-weight:700}
+@media print{
+  body{background:#fff;color:#000;padding:0}
+  header,.tabs,main,.banner,.toast,.modalbg{display:none !important}
+  #printArea{display:block !important;font-family:'Cairo',Tahoma,sans-serif;color:#000;padding:10px}
+  #printArea h2{font-size:18px;margin:0 0 4px}
+  #printArea table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0}
+  #printArea th,#printArea td{border:1px solid #999;padding:5px 6px;text-align:right}
+  #printArea .psec{margin:10px 0;font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <h1>معمل العطور <small>ADER</small></h1>
+    <span class="muted" id="matCount"></span>
+  </div>
+</header>
+
+<main>
+  <div class="banner">تنبيه مهم: النوتة (قمة/قلب/قاعدة) والاتجاه العطري تصنيف عام من خبرة صناعة العطور، مش من ملفات الأسعار. لو مادة محتاجة تعديل دوس ✏️ جنبها وعدّلها، والتعديل هيتحفظ على جهازك وكل الحسابات هتتحدث لوحدها.</div>
+
+  <!-- المكتبة -->
+  <section id="sec-lib" class="sec active">
+    <input type="text" id="q" placeholder="🔍 دور بالاسم عربي أو إنجليزي">
+    <div class="chips" id="noteChips"></div>
+    <div class="chips" id="dirChips"></div>
+    <div class="count" id="libCount"></div>
+    <div id="libList"></div>
+  </section>
+
+  <!-- التركيبة -->
+  <section id="sec-blend" class="sec">
+    <div class="panel">
+      <div style="display:flex;gap:8px;align-items:center">
+        <select id="formulaSel" style="flex:1"></select>
+        <button class="iconbtn" id="newF">＋ جديدة</button>
+        <button class="iconbtn" id="delF" style="color:var(--danger)">🗑</button>
+      </div>
+      <input type="text" id="fName" placeholder="اسم التركيبة" style="margin-top:8px">
+    </div>
+    <div class="panel">
+      <h3>أضف مادة</h3>
+      <input type="text" id="pickQ" placeholder="اكتب اسم المادة..." autocomplete="off">
+      <div class="pickres" id="pickRes"></div>
+    </div>
+    <div id="rowsBox"></div>
+    <div class="panel" id="resultBox">
+      <h3>هرم العطر</h3>
+      <div id="pyrBars"></div>
+      <h3 style="margin-top:14px">اتجاه التركيبة (النسب)</h3>
+      <div id="dirBars"></div>
+      <div class="dom" id="domLine"></div>
+      <h3 style="margin-top:14px">التكلفة</h3>
+      <div class="muted" id="costBox"></div>
+    </div>
+    <div class="panel">
+      <h3>حساب التصنيع</h3>
+      <label class="muted" for="batchIn">كمية التصنيع المطلوبة (جم)</label>
+      <input type="number" id="batchIn" min="1" step="1" value="100">
+      <div class="muted" id="batchOut" style="margin-top:8px"></div>
+    </div>
+    <div class="row3">
+      <button class="btn" id="waShare">📤 مشاركة واتساب</button>
+      <button class="btn ghost" id="printBtn">🖨 طباعة / PDF</button>
+    </div>
+    <div class="row3" style="margin-top:8px">
+      <button class="btn ghost" id="backupBtn">💾 نسخ احتياطي</button>
+      <button class="btn ghost" id="restoreBtn">📂 استعادة نسخة</button>
+      <input type="file" id="restoreFile" accept="application/json" style="display:none">
+    </div>
+  </section>
+
+  <!-- المصمم -->
+  <section id="sec-design" class="sec">
+    <div class="panel">
+      <h3>مصمم التركيبات</h3>
+      <label class="muted">الاتجاه الأساسي</label>
+      <select id="d1"></select>
+      <label class="muted">اتجاه ثانوي (اختياري)</label>
+      <select id="d2"></select>
+      <label class="muted">الطابع</label>
+      <select id="dStyle">
+        <option value="light">خفيف ومنعش (قمة أعلى)</option>
+        <option value="bal" selected>متوازن (كلاسيك)</option>
+        <option value="heavy">قوي وثقيل (قاعدة أعلى)</option>
+      </select>
+      <label class="muted">عدد المواد تقريبًا: <b id="dCntV">10</b></label>
+      <input type="range" id="dCnt" min="5" max="16" value="10" style="width:100%">
+      <button class="btn" id="genBtn" style="margin-top:12px">⚡ صمّم التركيبة</button>
+      <button class="btn ghost" id="genAgain" style="margin-top:8px">🔀 جرّب توليفة تانية</button>
+      <p class="muted" style="margin:10px 0 0">المصمم بيركّب 100 جرام مركّز من المكتبة بهرم متوازن. التركيبة بتتفتح في صفحة "التركيبة" وتقدر تعدّل أي مادة أو كمية.</p>
+    </div>
+    <div class="panel">
+      <h3>إزاي بيشتغل؟</h3>
+      <p class="muted">بيختار مواد من المكتبة في الاتجاه اللي انت حددته، ويوزّعها على الهرم: قمة تفتح الرائحة، قلب يديها شخصيتها، قاعدة تثبّتها. لو الاتجاه ناقصه مواد في نوتة معينة بيكمّل من اتجاهات قريبة منها، والنتيجة بتظهرلك بالنسب في هرم العطر واتجاه التركيبة.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button data-sec="sec-lib" class="active"><span class="ic">📚</span>المكتبة</button>
+  <button data-sec="sec-blend"><span class="ic">⚗️</span>التركيبة<span class="cnt" id="blendCnt" style="display:none"></span></button>
+  <button data-sec="sec-design"><span class="ic">🧪</span>المصمم</button>
+</nav>
+
+<!-- مودال تعديل مادة -->
+<div class="modalbg" id="editBg">
+  <div class="modal">
+    <h3 id="editTitle"></h3>
+    <label>النوتة</label>
+    <select id="editNote"></select>
+    <label>الاتجاه</label>
+    <select id="editDir"></select>
+    <label>سعر الجرام (ج)</label>
+    <input type="number" id="editPrice" min="0" step="0.5">
+    <label>وصف الرائحة</label>
+    <input type="text" id="editDesc">
+    <div class="row3" style="margin-top:14px">
+      <button class="btn" id="editSave">حفظ</button>
+      <button class="btn ghost" id="editReset">رجوع للأصل</button>
+    </div>
+    <button class="btn ghost" id="editCancel" style="margin-top:8px">إلغاء</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div id="printArea"></div>
+
+<script>
+const DATA = {"notes":["قمة","قلب","قاعدة","مذيب / ناقل","غير محدد"],"dirs":["حمضي","منعش / كافوري","مائي / بحري","أخضر","عشبي","زهري","ورد","بودري","فواكهي","الدهيدي / شمعي","حلو / جورماند","توابل","خشبي","عنبري","بلسمي / راتنجي","مسكي","عود وبخور","جلد / توباكو","حيواني","مذيب / ناقل","غير محدد"],"mats":[["Alcohol C-8 (Octanol)","",0,0,"حمضي شمعي",3,""],["Bergamot","برجموت",0,0,"برجموت",3,""],["Citral","سيترال",0,0,"ليمون قوي",5,"مسبب حساسية (يُذكر EU)"],["Citronella oil","زيت السترونيال",0,0,"ليمون حشائشي",6,""],["Citronella Terpene","",0,0,"حمضي ليموني",3,""],["D limonene","دي ليمونين",0,0,"ليمون حمضي",5,"مسبب حساسية (يُذكر EU)"],["Dihydromyrecinole","داي هيدرو ميرسينول",0,0,"ليمون لايم منعش",5,""],["Dipentene","",0,0,"حمضي ليموني",2.5,""],["Grape fruit red","جريب فروت",0,0,"جريب فروت منعش",6,""],["Grape fruit white","جريب فروت",0,0,"جريب فروت منعش",6,""],["Grapefruit","جریب فروت",0,0,"جريب فروت",3,""],["Lemon","لیمون",0,0,"ليمون",3,""],["Lemon grass","حشيشة ليمون",0,0,"ليمون حشائشي",5,""],["Lemon oil","زيت الليمون",0,0,"ليمون",4,""],["Lemongrass","حشیشة اللیمون",0,0,"حشيشة الليمون",3,""],["Litsea cubeba","ليتسيا كوبيبا",0,0,"ليمون حشائشي",7,""],["Mandarin","یوسفي",0,0,"يوسفي",3,""],["Mandarin oil","زيت اليوسفي",0,0,"يوسفي",5,""],["Orange","برتقال",0,0,"برتقال",3,""],["Orange oil","زيت البرتقال",0,0,"برتقال",4,""],["Petitgrain paraguay","بيتيتغرين باراجواي",0,0,"حمضي أخضر (أوراق برتقال)",15,""],["Terpinene Gamma","",0,0,"حمضي أخضر",3,""],["Terpinyl Acetate","",0,0,"برجموت لافندر",3,""],["Acetophenone","",0,5,"زهر الزعرور، لوز حلو",1.5,""],["Benzyl acetate","بنزايل اسيتات",0,5,"ياسمين فواكهي",3,""],["Linalool","لينالول",0,5,"زهري منعش لافندري",4,"مسبب حساسية (يُذكر EU)"],["Apple","تفاح",0,8,"تفاح",3,""],["Cantaloupe","کنتالوب",0,8,"كنتالوب",3,""],["Di Ethyl Malonate","",0,8,"تفاح فواكهي",2.5,""],["Ethyl 2-Methyl Butyrate","",0,8,"تفاح فواكهي",2,""],["Ethyl Benzoate","",0,8,"فواكهي حلو",3,""],["Ethyl Butyrate","",0,8,"أناناس",1,""],["Ethyl Heptanoate","",0,8,"فواكهي كونياك",3,""],["Grape","عنب",0,8,"عنب",3,""],["Guava","جوافه",0,8,"جوافة",3,""],["Iso Amyl Acetate","",0,8,"موز",3,""],["Iso Amyl Iso Valerate","",0,8,"تفاح فواكهي",3,""],["Kiwi","کیوي",0,8,"كيوي",3,""],["Manzanate","مانزانات",0,8,"تفاح أخضر",5,""],["Methyl 2 Butyric Acid","",0,8,"فواكهي حاد",3,""],["Methyl Amyl Keton","",0,8,"فواكهي",3,""],["Methyl Benzoate","",0,8,"فواكهي زهري",3,""],["Peach","خوخ",0,8,"خوخ",2,""],["Pineapple","أناناس",0,8,"أناناس",3,""],["Pomegranate","رمان",0,8,"رمان",3,""],["Strawberry","فراوله",0,8,"فراولة",3,""],["Tropical Fruits","فواکه استوائیة",0,8,"فواكه استوائية",4,""],["Watermelon","بطیخ",0,8,"بطيخ",3,""],["Wild Berries","توت بري",0,8,"توت بري",2,""],["Alcohol C-6 (Hexanol)","",0,3,"أخضر فواكهي",3,""],["Aldehyde C-6 (n-Hexanal)","",0,3,"تفاح أخضر طازج",4,""],["Allyl amyl glycolate","اليل اميل جليكولات",0,3,"أخضر أناناس",5,""],["Cis 3 hexanol","سيس",0,3,"أخضر ورقي",8,""],["Galbanum","جالبانیوم",0,3,"جالبانيوم أخضر حاد",3,""],["Basil","ریحان",0,4,"ريحان",3,""],["Basil (Egypt)","ريحان (مصر)",0,4,"ريحان عشبي",5,""],["Basil (France)","ريحان (فرنسا)",0,4,"ريحان عشبي حلو",6,""],["Lavender","لافندر",0,4,"لافندر",3,""],["Linalyl acetate","ليناليل اسيتات",0,4,"لافندر برجموت",6,""],["Rosemary (نقي)","روزمارى",0,4,"عشبي كافوري",10,""],["Rosemary (زيت)","إکلیل الجبل",0,4,"إكليل الجبل",6,""],["Black pepper (نقي)","فلفل اسمر",0,11,"فلفل أسود حار",25,""],["Black Pepper (زيت)","فلفل أسود",0,11,"فلفل أسود",3,""],["Coriander","کزبرة",0,11,"كزبرة",5,""],["Ginger","جنزبیل",0,11,"جنزبيل",5,""],["Butyric Acid","",0,10,"زبدي حاد (بكميات صغيرة جداً)",2.5,""],["Cola","کولا",0,10,"كولا",3,""],["Diacetyl Natural","",0,10,"زبدة، كريمي",3.5,""],["Floralozone","فلورالوزون",0,2,"مائي أوزوني زهري",8,""],["Adoxal","ادوكسال",0,9,"الدهيدي بحري زهري",10,""],["Aldehyde C-10 (C10)","سى 10",0,9,"قشر برتقال شمعي",3,""],["Aldehyde C-8 (C8)","س8",0,9,"قشر برتقال شمعي",3,""],["C11","سى 11",0,9,"الدهيدي منعش",3,""],["C9","سي 9",0,9,"ورد برتقال",4,""],["Alpha pinene","الفا بينين",0,1,"صنوبر",5,""],["Camphene","",0,1,"كافور صنوبر",3,""],["Camphor","کافور",0,1,"كافور",3,""],["Camphor oil","زيت كافور",0,1,"كافور",5,""],["Eucalyptus","إکلیبتوس",0,1,"إكاليبتوس",3,""],["Iso bronyl acetate","ايزوبورنيل اسيتات",0,1,"صنوبر كافوري",5,""],["Methyl salicylate","ميثيل ساليسيلات",0,1,"ونتر جرين منعش",5,""],["Pepper mint oil","زيت نعناع فلفلي",0,1,"نعناع بارد",7,""],["Pine","الصنوبر",0,1,"صنوبر",5,""],["Terpinolene","",0,1,"صنوبر حمضي",2.5,""],["Alpha Amyl Cinnamic Aldehyde","",1,5,"ياسمين زهري",3,"مسبب حساسية (يُذكر EU)"],["Alpha ionone","الفا ايونون",1,5,"بنفسج",6,""],["Anisyl Alcohol","",1,5,"زهري حلو ليلكي",3,""],["Arabian Jasmine (Full)","فل",1,5,"فل",2,""],["Benzyl Acetone","",1,5,"زهري فواكهي حلو",2.5,""],["Beta ionone","بيتا ايونون",1,5,"بنفسج خشبي",8,""],["Cyclamen aldehyde","سيكلامين الدهيد",1,5,"أخضر مائي زهري",6,""],["Di phenyl oxide","داي فينيل اوكسيد",1,5,"جيرانيوم أخضر",5,""],["Dimethyl Benzyl Carbinol","",1,5,"زهري خفيف",3,""],["Dimethyl Benzyl Carbinyl Butyrate","",1,5,"زهري فواكهي",3,""],["Hedione","هيديون",1,5,"ياسمين شفاف",5,""],["Henna Flower","تمر حنه",1,5,"زهر الحنة",3,""],["Hydroxyl citronellal","هيدروكسي سترونيلال",1,5,"زنبق الوادي",5,"مسبب حساسية (يُذكر EU)"],["Iso amyl cinnamate","ايزو اميل سينامات",1,5,"بلسمي زهري",6,""],["Iso Amyl Salicylate","",1,5,"أخضر زهري (برسيم)",3.5,""],["Jasmine Egyptian","یاسمین مصري",1,5,"ياسمين مصري",3,""],["Jasmine Indian","یاسمین هندي",1,5,"ياسمين هندي",3,""],["Jasmine oil","زيت ياسمين",1,5,"ياسمين",7,""],["Lemon Blossom","زهور لیمون",1,5,"زهور الليمون",5,""],["Lillial","",1,5,"ليلي الوادي (ممنوع في EU)",3,"ممنوع EU"],["Lily","زنبق",1,5,"زنبق",3,""],["Lotus (نقي)","زيت لوتس",1,5,"لوتس مائي",7,""],["Lotus (زيت)","لوتس",1,5,"لوتس",4,""],["Lyral","ليرال",1,5,"زنبق الوادي",5,"ممنوع EU"],["Methyl anthranilate","ميثيل انثرانيلات",1,5,"عنب، زهر برتقال",3,""],["Methyl Phenyl Ethyl Ether","",1,5,"زهري أخضر",3,""],["Nerolina Bromelia","",1,5,"زهر برتقال، نيرولي",3,""],["Orange crystal","اورانج كريستال 3",1,5,"زهر برتقال عنبي",3,""],["Orchid","أورکید",1,5,"أوركيد",3,""],["Phenyl Acetaldehyde","",1,5,"هياسنت أخضر",3,""],["Styrallyl Acetate","",1,5,"غاردينيا أخضر",3,""],["Terpeniol PG","",1,5,"ليلكي",3,""],["Tulip","تولیب",1,5,"توليب",3,""],["Violet (نقي)","زيت بنفسج",1,5,"بنفسج",6,""],["Violet (زيت)","بنفسج",1,5,"بنفسج",3,""],["Violet (Fiolet)","فیولیت",1,5,"فيوليت",4,""],["Ylang Ylang","یالنج",1,5,"يالنج",3,""],["Ylang ylang oil","زيت يالنج يالنج",1,5,"يالنج يالنج",7,""],["Alpha damascone","الفا داماسكون",1,6,"ورد تفاحي فواكهي",13,""],["Ater (Rose Geranium)","عتر",1,6,"عتر، ورد أخضر",5,""],["Beta damascone","بيتا دامسكون",1,6,"ورد برقوق فواكهي",17,""],["Citronellol","سيترونيلول",1,6,"ورد منعش",5,"مسبب حساسية (يُذكر EU)"],["Citronellyl Iso Butyrate","",1,6,"ورد فواكهي",3,""],["Geraniol","جيرانيول",1,6,"ورد ليموني",5,"مسبب حساسية (يُذكر EU)"],["Geranium oil","جيرانيوم",1,6,"ورد أخضر",9,""],["Geranyl Acetate","",1,6,"ورد فواكهي لافندر",3,""],["Phenoxy Ethyl Iso Butyrate","",1,6,"ورد فواكهي",2.5,""],["Phenyl ethyl alcohol","كحول فينيل ايثيل",1,6,"ورد",5,""],["Rose Baladi","ورد بلدي",1,6,"ورد بلدي تقليدي",3,""],["Rose Bulgarian","ورد بلغاري",1,6,"ورد بلغاري",4,""],["Rose Damascena","ورد دمشقي",1,6,"ورد دمشقي كلاسيك",3,""],["Rose Gardenia","ورد جاردینا",1,6,"ورد مع غاردينيا",5,""],["Rose Jouri","ورد جوري",1,6,"ورد جوري أحمر",5,""],["Rose Moroccan","ورد مغربي",1,6,"ورد مغربي",6,""],["Rose Taifi","ورد طائفي",1,6,"ورد طائفي عميق",4,""],["Rose Turkish","ورد ترکي",1,6,"ورد تركي",3,""],["Tetra Hydro Geraniol","",1,6,"ورد منعش",3,""],["Anisyl Acetate","",1,8,"فواكهي يانسوني",4,""],["Apricot","مشمش",1,8,"مشمش",3,""],["Avocado","أفوکادو",1,8,"أفوكادو",3,""],["Banana","موز",1,8,"موز",3,""],["Benzyl Propionate","",1,8,"فواكهي ياسميني",2.5,""],["C14","سي 14",1,8,"خوخ",3,""],["C16","سي 16",1,8,"فراولة",3,""],["Cherry","کریز",1,8,"كريز",3,""],["Methyl Cinnamate","",1,8,"فراولة بلسمي",3,""],["Raspberry ketton","راسبري كيتون",1,8,"توت العليق",7,""],["Verdox","فيردوكس",1,8,"خشبي فواكهي",3,""],["Storksbill (Ebret El Raai)","إبرة الراعي",1,3,"إبرة الراعي، أخضر زهري",5,""],["Sage oil","ميريميه",1,4,"ميرمية عشبية",6,""],["Anethol","انيسول",1,11,"يانسون، عرق سوس",5,""],["Cardamom","حبهان",1,11,"حبهان",5,""],["Cinnamon","قرفة",1,11,"قرفة",3,""],["Cinnamon oil","زيت قرفه",1,11,"قرفة",6,""],["Cinnamyl aldehyde","سينامك الدهيد",1,11,"قرفة قوية",5,"مسبب حساسية (يُذكر EU)"],["Clove","قرنفل",1,11,"قرنفل",3,""],["Clove oil","زيت القرنفل",1,11,"قرنفل",7,""],["Cumin","کمون",1,11,"كمون",5,""],["Eugenol","يوجينول",1,11,"قرنفل",6,"مسبب حساسية (يُذكر EU)"],["Indian Spices","توابل هندي",1,11,"توابل هندي",5,""],["Nutmeg","جوزة الطیب",1,11,"جوزة الطيب",5,""],["Persian Saffron","زعفران فارسي",1,11,"زعفران فارسي",7,""],["Saffron","زعفران",1,11,"زعفران",5,""],["Iso Raldene","",1,12,"بنفسج خشبي",3,""],["Vertenex","",1,12,"خشبي فواكهي",2.5,""],["Benzyl Phenyl Acetate","",1,10,"عسل حلو",2.5,""],["Butyl Butyryl Lactate","",1,10,"كريمي زبدي فواكهي",3,""],["C18","سى 18",1,10,"جوز هند",3,""],["Coconut","جوز هند",1,10,"جوز هند",3,""],["Coffee","قهوة",1,10,"قهوة",3,""],["Hazelnut","بندق",1,10,"بندق",3,""],["Marshmallow","مارشیمیلو",1,10,"مارشيميلو",3,""],["Cinamyl alcohol","كحول سينامك",1,14,"بلسمي زهري",5,"مسبب حساسية (يُذكر EU)"],["Cinnamyl Acetate","",1,14,"بلسمي فواكهي حلو",3,""],["Elemi gum","صمغ االليمي",1,14,"راتنجي حمضي فلفلي",15,""],["Calone","كالون",1,2,"مائي بحري",25,""],["Helional","هيليونال",1,2,"مائي أوزوني (ليلك)",6,""],["Aldehyde C-12 MNA (C12 mna)","سى",1,9,"الدهيدي عنبري حمضي",6,""],["C12 lauric","سى",1,9,"الدهيدي صابوني شمعي",5,""],["Capric Acid","",1,9,"دهني شمعي",2.5,""],["Iris/Lily (Sawsan)","سوسن",1,7,"سوسن، بودري زهري",3,""],["Methyl ionone","ميثيل ايونون",1,7,"بنفسج بودري",6,"مسبب حساسية (يُذكر EU)"],["Iso Valeric Acid","",1,18,"جبني حاد (كميات ضئيلة)",3,""],["Benzyl salcylate","بنزيل ساليسيلات",2,5,"زهري بلسمي، مثبت",5,"مسبب حساسية (يُذكر EU)"],["Cyclo Hexyl Salicylate","",2,5,"زهري بلسمي",2.5,""],["Bacdanol","باكدانول",2,12,"صندل كريمي",5,""],["Cashmeran","كاشميران",2,12,"خشبي مسكي بودري",15,""],["Cedar wood","خشب االرز",2,12,"أرز جاف",6,""],["Cedarwood","خشب الأرز",2,12,"خشب الأرز",6,""],["Ebanol","ايبانول",2,12,"صندل دافي",9,""],["Evernyl","ايفرنيل",2,12,"طحلب بلوط",8,""],["Guaiac wood acetate","غاياك وود اسيتات",2,12,"خشب مدخن",10,""],["Iso e super","ايزواي سوبر",2,12,"خشبي عنبري ناعم",4,""],["Kephalis","كيفاليس",2,12,"خشبي عنبري توباكو",8,""],["Patchouli","بتشولي",2,12,"باتشولي",3,""],["Patchouli dark","باتشولي دارك",2,12,"ترابي خشبي داكن",15,""],["Patchouli light","باتشولي اليت",2,12,"ترابي خشبي ناعم",15,""],["Sandalor","",2,12,"صندل",6,""],["Sandalwood","خشب الصندل",2,12,"خشب الصندل",5,""],["Sidr Wood","خشب السدر",2,12,"خشب السدر",5,""],["Timbersilk (Timberol)","تمبرول",2,12,"تمبرول خشبي عنبري",7,""],["Vertofix","فيرتوفيكس",2,12,"خشب أرز ناعم",5,""],["Vetiver (Indian grass)","نجیل الهند",2,12,"نجيل الهند",5,""],["Amber","عنبر",2,13,"عنبر",3,""],["Amber oil","زيت عنبر",2,13,"عنبر",8,""],["Ambercore","امبر كور",2,13,"عنبر",8,""],["Ambrocenide10%","امبروسينيد %10",2,13,"عنبر",10,""],["Ambroxan","امبروكسان",2,13,"عنبر نظيف دافي، ثبات عالي",55,""],["Black Amber","عنبر أسود",2,13,"عنبر أسود",5,""],["Cedar amber","سيدار امبر",2,13,"عنبري خشبي",8,""],["Labdnum resinoid","البدنوم",2,13,"راتنجي عنبري جلدي",15,""],["Okumal","",2,13,"عنبري خشبي",6,""],["Red Amber","عنبر أحمر",2,13,"عنبر أحمر",3,""],["Yemeni Amber","عنبر یمني",2,13,"عنبر يمني",5,""],["Amberttolide","امبريتوليد",2,15,"مسك عنبري",30,""],["Black Musk","مسك أسود",2,15,"مسك أسود",3,""],["Ethylene brassylate","ايثيلين براسيلات",2,15,"مسك حلو",6,""],["Exaltolide total","اكسالتوليد توتال",2,15,"مسك ناعم",10,""],["Galaxolide 100","جالكسوليد 100",2,15,"مسك نظيف",8,""],["Galaxolide 50","جالكسوليد 50",2,15,"مسك نظيف (مخفف 50%)",4,""],["Helvetolide","هيلفيتوليد",2,15,"مسك فواكهي ناعم",17,""],["Musk ketone","مسك كيتون",2,15,"مسك حلو بودري",6,""],["Tonalide","توناليد",2,15,"مسك بودري",7,""],["White Musk","مسك أبیض",2,15,"مسك أبيض",5,""],["Chocolate Cocoa","کاکاو شوکلت",2,10,"كاكاو شوكولاتة",5,""],["Cocoa","کاکاو",2,10,"كاكاو",5,""],["Coumarin","كومارين",2,10,"تونكا حلو دريس",5,"مسبب حساسية (يُذكر EU)"],["Ethyl maltol","ايثيل مالتول",2,10,"كراميل",5,""],["Ethyl vanillin","ايثيل فانيلين",2,10,"فانيليا قوية",5,""],["Para cresyl phenyl acetate","بارا كريسيل فينيل اسيتات",2,10,"عسل حيواني ناعم",6,""],["Sweet Cake","سویت کیك",2,10,"سويت كيك",3,""],["Tonka Bean","حبوب تونکا",2,10,"حبوب تونكا",6,""],["Vanilla","فانیلیا",2,10,"فانيليا",3,""],["Vanilla oil","زيت فانيال",2,10,"فانيليا",5,""],["Vanillin","فانيلين",2,10,"فانيليا",4,""],["Balsam peru","بلسم بيرو",2,14,"بلسمي فانيليا",10,""],["Benzoin sumatra","جاوي سومطره",2,14,"بلسمي فانيليا حلو",20,""],["Gulf Bakhoor","بخور خلیجي",2,16,"بخور خليجي",10,""],["Majalis Bakhoor","بخور مجالس",2,16,"بخور مجالس",10,""],["Musk Bakhoor","بخور مسك",2,16,"بخور مسك",10,""],["Oud Asian","عود آسیوي",2,16,"عود آسيوي",8,""],["Oud Cambodia","عود کمبودیا",2,16,"عود كمبوديا",10,""],["Oud Indian","عود هندي",2,16,"عود هندي",10,""],["Oud Jaharo","عود جاهارو",2,16,"عود جاهارو",6,""],["Oud Kalimantan","عود کلمنتان",2,16,"عود كلمنتان",6,""],["Oud Kinami","عود کینامي",2,16,"عود كينامي",6,""],["Oud Laos","عود لاوس",2,16,"عود لاوس",6,""],["Oud Moroccan","عود ماروکي",2,16,"عود ماروكي",6,""],["Oud oil","زيت عود",2,16,"عود",8,""],["Rose Bakhoor","بخور وردي",2,16,"بخور وردي",10,""],["Spices Bakhoor","بخور توابل",2,16,"بخور توابل",10,""],["Woods Bakhoor","بخور أخشاب",2,16,"بخور أخشاب",10,""],["Cuban Tobacco","توباکو کوبي",2,17,"توباكو كوبي",3,""],["Iso butyl quinoline","ايزوبيوتيل كينولين",2,17,"جلد",40,""],["Leather","جلد",2,17,"جلد",5,""],["Tobacco","توباکو",2,17,"توباكو",3,""],["Vietnam Tobacco","توباکو فیتنام",2,17,"توباكو فيتنام",5,""],["Animalis base","انيماليس (قاعدة)",2,18,"حيواني دافي",30,""],["Benzyl alcohol","كحول بنزيلي",3,19,"مذيب بدون رائحة تقريباً",5,"مسبب حساسية (يُذكر EU)"],["Benzyl benzoate","بنزيل بنزوات",3,19,"مذيب مثبت، رائحة خفيفة",3,"مسبب حساسية (يُذكر EU)"],["Butyl Alcohol","",3,19,"مذيب خفيف",3,""],["DPG","دي بي جي",3,19,"مذيب بدون رائحة",1,""],["IPM","ايزوبروبيل ميرستات",3,19,"ناقل بدون رائحة",1,""],["MPG","مونوبروبلين جليكول",3,19,"مذيب بدون رائحة",1,""],["Phenoxy Ethanol","",3,19,"مذيب مثبت، ورد خفيف",2,""],["TEC","تراي ايثيل سيترات",3,19,"مذيب ملدن بدون رائحة",2,""],["Central accord","اكورد مركزي",4,20,"راجع المورد على تركيبته",6,""],["Ferramus","فیراموس",4,20,"راجع المورد، الاسم غير واضح",8,""]]};
+const NOTES = DATA.notes, DIRS = DATA.dirs, MATS = DATA.mats;
+const DIR_COLORS = ["#f4d03f","#56cfe1","#4cc9f0","#80b918","#55a630","#ef5da8","#ff5d8f","#cdb4db","#ff8c42","#e9e58f","#b08968","#e36414","#9c6644","#ff9f1c","#a44a3f","#dcd6f7","#5c3d2e","#7f4f24","#8d6e63","#8d99ae","#6c757d"];
+const COMPAT_NOTE = {
+"عنبري":{0:["توابل","حمضي","منعش / كافوري"],1:["توابل","ورد","زهري"],2:["بلسمي / راتنجي","مسكي","خشبي","حلو / جورماند"]},
+"عود وبخور":{0:["توابل","حمضي"],1:["ورد","توابل","عنبري"],2:["عنبري","جلد / توباكو","مسكي","خشبي"]},
+"زهري":{0:["حمضي","أخضر","الدهيدي / شمعي"],1:["ورد","بودري","فواكهي"],2:["مسكي","حلو / جورماند","خشبي"]},
+"ورد":{0:["حمضي","أخضر"],1:["زهري","بودري"],2:["عنبري","مسكي","عود وبخور"]},
+"حمضي":{0:["منعش / كافوري","أخضر"],1:["زهري","عشبي","ورد"],2:["خشبي","مسكي","عنبري"]},
+"فواكهي":{0:["حمضي","أخضر"],1:["زهري","حلو / جورماند"],2:["حلو / جورماند","مسكي","عنبري"]},
+"خشبي":{0:["حمضي","عشبي","منعش / كافوري"],1:["توابل","زهري"],2:["عنبري","مسكي","بلسمي / راتنجي"]},
+"مسكي":{0:["الدهيدي / شمعي","حمضي"],1:["بودري","زهري"],2:["عنبري","خشبي","بودري"]},
+"حلو / جورماند":{0:["حمضي","فواكهي"],1:["فواكهي","زهري","توابل"],2:["عنبري","بلسمي / راتنجي","مسكي"]},
+"توابل":{0:["حمضي","منعش / كافوري"],1:["زهري","ورد"],2:["عنبري","خشبي","بلسمي / راتنجي"]},
+"منعش / كافوري":{0:["حمضي","أخضر"],1:["عشبي","زهري"],2:["خشبي","مسكي"]},
+"مائي / بحري":{0:["حمضي","منعش / كافوري"],1:["زهري","أخضر"],2:["مسكي","خشبي"]},
+"أخضر":{0:["حمضي","عشبي"],1:["زهري","عشبي"],2:["خشبي","مسكي"]},
+"عشبي":{0:["حمضي","منعش / كافوري"],1:["أخضر","توابل"],2:["خشبي","عنبري"]},
+"جلد / توباكو":{0:["توابل","حمضي"],1:["توابل","عنبري"],2:["حيواني","عود وبخور","خشبي","عنبري"]},
+"بلسمي / راتنجي":{0:["حمضي","توابل"],1:["عنبري","زهري"],2:["عنبري","مسكي","خشبي"]},
+"بودري":{0:["الدهيدي / شمعي","حمضي"],1:["زهري","ورد"],2:["مسكي","حلو / جورماند"]},
+"الدهيدي / شمعي":{0:["حمضي","أخضر"],1:["زهري","بودري"],2:["مسكي","خشبي"]},
+"حيواني":{0:["توابل"],1:["جلد / توباكو","عنبري"],2:["جلد / توباكو","مسكي","عود وبخور"]}
+};
+const NOTE_COLORS = {"قمة":"#ffd166","قلب":"#ef8354","قاعدة":"#9d6b53","مذيب / ناقل":"#8d99ae","غير محدد":"#6c757d"};
+const COMPAT = {"حمضي":["منعش / كافوري","أخضر","فواكهي"],"زهري":["ورد","بودري","أخضر"],"ورد":["زهري","حلو / جورماند","عنبري"],"فواكهي":["حلو / جورماند","حمضي","زهري"],"أخضر":["عشبي","حمضي","زهري"],"عشبي":["أخضر","منعش / كافوري","توابل"],"توابل":["عنبري","خشبي","بلسمي / راتنجي"],"خشبي":["عنبري","مسكي","توابل"],"عنبري":["بلسمي / راتنجي","مسكي","حلو / جورماند"],"مسكي":["عنبري","بودري","خشبي"],"حلو / جورماند":["عنبري","بلسمي / راتنجي","فواكهي"],"بلسمي / راتنجي":["عنبري","خشبي","مسكي"],"عود وبخور":["عنبري","جلد / توباكو","توابل"],"جلد / توباكو":["خشبي","حيواني","عنبري"],"مائي / بحري":["حمضي","منعش / كافوري","أخضر"],"الدهيدي / شمعي":["زهري","حمضي","بودري"],"منعش / كافوري":["حمضي","عشبي","أخضر"],"بودري":["مسكي","زهري","حلو / جورماند"],"حيواني":["جلد / توباكو","عنبري","مسكي"],"غير محدد":["زهري","مسكي","خشبي"]};
+
+/* ====== الحالة ====== */
+const LS_KEY = "aderLab.v1";
+let S = {overrides:{}, formulas:[], cur:null, seed:1};
+try{ const s = JSON.parse(localStorage.getItem(LS_KEY)); if(s && s.formulas) S = s; }catch(e){}
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(S)); }catch(e){} }
+
+/* ====== خامات فعلية بعد التعديلات ====== */
+function mEff(i){
+  const b = MATS[i], o = S.overrides[i] || {};
+  return {en:b[0], ar:b[1],
+    note:(o.note!==undefined?o.note:b[2]),
+    dir:(o.dir!==undefined?o.dir:b[3]),
+    desc:(o.desc!==undefined?o.desc:b[4]),
+    price:(o.price!==undefined?o.price:b[5]),
+    alert:b[6]};
+}
+function noteLbl(n){ return NOTES[n]===undefined?"غير محدد":NOTES[n]; }
+function pyrNote(n){ if(n===0) return 0; if(n===2) return 2; return 1; } // غير محدد = قلب
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function fmt(n){ const x = Math.round(n*10)/10; return (x%1===0? x.toFixed(0) : x.toFixed(1)); }
+function toast(t){ const el=document.getElementById("toast"); el.textContent=t; el.style.display="block"; clearTimeout(el._t); el._t=setTimeout(()=>el.style.display="none",1600); }
+
+/* ====== التبويبات ====== */
+document.querySelectorAll(".tabs button").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));
+    document.querySelectorAll(".sec").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    document.getElementById(b.dataset.sec).classList.add("active");
+    window.scrollTo(0,0);
+  };
+});
+function goTab(id){ document.querySelector('.tabs button[data-sec="'+id+'"]').click(); }
+
+/* ====== المكتبة ====== */
+let qText="", noteFilter=-1, dirFilter=-1;
+function buildChips(){
+  const nc = document.getElementById("noteChips");
+  nc.innerHTML = "";
+  const all = document.createElement("button");
+  all.className="chip"+(noteFilter===-1?" active":""); all.textContent="كل النوتات";
+  all.onclick=()=>{noteFilter=-1;renderLib();buildChips();};
+  nc.appendChild(all);
+  [0,1,2,3].forEach(i=>{
+    const c=document.createElement("button");
+    c.className="chip"+(noteFilter===i?" active":""); c.textContent=NOTES[i];
+    c.onclick=()=>{noteFilter=(noteFilter===i?-1:i);renderLib();buildChips();};
+    nc.appendChild(c);
+  });
+  const dc = document.getElementById("dirChips");
+  dc.innerHTML="";
+  const all2 = document.createElement("button");
+  all2.className="chip"+(dirFilter===-1?" active":""); all2.textContent="كل الاتجاهات";
+  all2.onclick=()=>{dirFilter=-1;renderLib();buildChips();};
+  dc.appendChild(all2);
+  DIRS.forEach((d,i)=>{
+    if(d==="مذيب / ناقل"||d==="غير محدد") return;
+    const c=document.createElement("button");
+    c.className="chip"+(dirFilter===i?" active":"");
+    c.textContent=d;
+    c.style.borderColor = dirFilter===i ? DIR_COLORS[i] : "var(--line)";
+    if(dirFilter===i){ c.style.background=DIR_COLORS[i]; c.style.color="#14100a"; }
+    c.onclick=()=>{dirFilter=(dirFilter===i?-1:i);renderLib();buildChips();};
+    dc.appendChild(c);
+  });
+}
+function matchQ(m, q){
+  if(!q) return true;
+  q=q.toLowerCase();
+  return m.en.toLowerCase().includes(q) || (m.ar||"").includes(q) || (m.desc||"").includes(q);
+}
+function renderLib(){
+  const box=document.getElementById("libList");
+  box.innerHTML="";
+  let shown=0;
+  const frag=document.createDocumentFragment();
+  MATS.forEach((_,i)=>{
+    const m=mEff(i);
+    if(noteFilter!==-1 && m.note!==noteFilter) return;
+    if(dirFilter!==-1 && m.dir!==dirFilter) return;
+    if(!matchQ(m,qText)) return;
+    shown++;
+    const card=document.createElement("div");
+    card.className="mcard";
+    card.innerHTML =
+      '<div class="top"><div class="nm"><span dir="ltr">'+esc(m.en)+'</span>'+(m.ar?' <span class="ar">'+esc(m.ar)+'</span>':'')+'</div>'+
+      (S.overrides[i]?'<span class="alertic" title="معدّلة">✎</span>':'')+'</div>'+
+      '<div class="badges">'+
+        '<span class="badge note" style="color:'+(NOTE_COLORS[noteLbl(m.note)]||"#e8d48a")+'">'+noteLbl(m.note)+'</span>'+
+        '<span class="badge" style="background:'+(DIR_COLORS[m.dir]||"#6c757d")+'">'+esc(DIRS[m.dir]||"غير محدد")+'</span>'+
+        (m.alert?'<span class="badge note" title="'+esc(m.alert)+'">⚠️ حساسية</span>':'')+
+      '</div>'+
+      (m.desc?'<div class="desc">'+esc(m.desc)+'</div>':'')+
+      '<div class="foot"><span class="price">'+(m.price!=null?fmt(m.price)+' ج/جم':'')+'</span>'+
+      '<span><button class="iconbtn add" data-add="'+i+'">＋ للتركيبة</button> <button class="iconbtn" data-edit="'+i+'">✏️</button></span></div>';
+    frag.appendChild(card);
+  });
+  box.appendChild(frag);
+  document.getElementById("libCount").textContent = "بيتعرض "+shown+" من "+MATS.length+" مادة";
+  box.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>{addToBlend(+b.dataset.add);});
+  box.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{openEdit(+b.dataset.edit);});
+}
+document.getElementById("q").oninput=e=>{qText=e.target.value.trim();renderLib();};
+
+/* ====== تعديل مادة ====== */
+let editIdx=null;
+function openEdit(i){
+  editIdx=i;
+  const m=mEff(i);
+  document.getElementById("editTitle").textContent = "تعديل: "+m.en+(m.ar?" | "+m.ar:"");
+  const ns=document.getElementById("editNote");
+  ns.innerHTML=""; NOTES.forEach((n,ix)=>{const o=document.createElement("option");o.value=ix;o.textContent=n;ns.appendChild(o);});
+  ns.value=m.note;
+  const ds=document.getElementById("editDir");
+  ds.innerHTML=""; DIRS.forEach((d,ix)=>{const o=document.createElement("option");o.value=ix;o.textContent=d;ds.appendChild(o);});
+  ds.value=m.dir;
+  document.getElementById("editPrice").value = m.price==null?"":m.price;
+  document.getElementById("editDesc").value = m.desc||"";
+  document.getElementById("editBg").classList.add("show");
+}
+document.getElementById("editSave").onclick=()=>{
+  if(editIdx===null) return;
+  const pv=document.getElementById("editPrice").value;
+  S.overrides[editIdx]={note:+document.getElementById("editNote").value, dir:+document.getElementById("editDir").value,
+    price:(pv===""?null:+pv), desc:document.getElementById("editDesc").value.trim()};
+  save(); closeEdit(); renderLib(); renderBlend();
+  toast("اتحفظ التعديل ✓");
+};
+document.getElementById("editReset").onclick=()=>{
+  if(editIdx===null) return;
+  delete S.overrides[editIdx];
+  save(); closeEdit(); renderLib(); renderBlend();
+  toast("رجعت للأصل ✓");
+};
+document.getElementById("editCancel").onclick=closeEdit;
+function closeEdit(){ document.getElementById("editBg").classList.remove("show"); editIdx=null; }
+
+/* ====== التراكيب ====== */
+function curF(){ return S.formulas.find(f=>f.id===S.cur) || null; }
+function mkFormula(name){
+  const f={id:Date.now()+"_"+Math.floor(Math.random()*1e5), name:name||"تركيبة جديدة", rows:[]};
+  S.formulas.push(f); S.cur=f.id; save(); return f;
+}
+if(!S.formulas.length){
+  const f=mkFormula("مثال تجريبي: منعش خشبي");
+  const add=(en,g)=>{const i=MATS.findIndex(m=>m[0].toLowerCase()===en.toLowerCase()); if(i>=0) f.rows.push({m:i,g:g});};
+  add("Bergamot",10); add("Lemon oil",8); add("Grape fruit white",7); add("Hedione",6);
+  add("Iso e super",12); add("Cedar wood",8); add("Galaxolide 100",10); add("Ambroxan",4);
+  save();
+}
+if(!S.cur && S.formulas.length) S.cur=S.formulas[0].id;
+
+function addToBlend(i,g){
+  let f=curF(); if(!f) f=mkFormula();
+  const ex=f.rows.find(r=>r.m===i);
+  if(ex) ex.g=Math.round((ex.g+ (g||5))*10)/10;
+  else f.rows.push({m:i, g:(g||5)});
+  save(); renderBlend(); renderFSel();
+  toast("اتضافت للتركيبة ✓");
+}
+function renderFSel(){
+  const sel=document.getElementById("formulaSel");
+  sel.innerHTML="";
+  S.formulas.forEach(f=>{
+    const o=document.createElement("option"); o.value=f.id; o.textContent=f.name+" ("+f.rows.length+")";
+    sel.appendChild(o);
+  });
+  if(S.cur) sel.value=S.cur;
+}
+document.getElementById("formulaSel").onchange=e=>{S.cur=e.target.value;save();renderBlend();};
+document.getElementById("newF").onclick=()=>{mkFormula();renderFSel();renderBlend();};
+document.getElementById("delF").onclick=()=>{
+  const f=curF(); if(!f) return;
+  if(!confirm("تمسح تركيبة \""+f.name+"\"؟")) return;
+  S.formulas=S.formulas.filter(x=>x.id!==f.id);
+  S.cur=S.formulas.length?S.formulas[0].id:null;
+  save(); renderFSel(); renderBlend();
+};
+document.getElementById("fName").oninput=e=>{const f=curF(); if(f){f.name=e.target.value;save();renderFSel();}};
+
+/* بحث الإضافة داخل التركيبة */
+const pickQ=document.getElementById("pickQ"), pickRes=document.getElementById("pickRes");
+pickQ.oninput=()=>{
+  const q=pickQ.value.trim().toLowerCase();
+  pickRes.innerHTML="";
+  if(!q){pickRes.style.display="none";return;}
+  let c=0;
+  MATS.forEach((_,i)=>{
+    if(c>=8) return;
+    const m=mEff(i);
+    if(!matchQ(m,q)) return;
+    c++;
+    const d=document.createElement("div");
+    d.innerHTML='<span dir="ltr">'+esc(m.en)+'</span>'+(m.ar?' - '+esc(m.ar):'')+' <span class="muted">('+noteLbl(m.note)+' · '+esc(DIRS[m.dir])+')</span>';
+    d.onclick=()=>{addToBlend(i);pickQ.value="";pickRes.style.display="none";};
+    pickRes.appendChild(d);
+  });
+  pickRes.style.display=c?"block":"none";
+};
+
+function calc(f){
+  let totA=0, totS=0, cost=0;
+  const byNote=[0,0,0], byDir={};
+  f.rows.forEach(r=>{
+    const m=mEff(r.m);
+    const g=+r.g||0;
+    cost += g*(m.price||0);
+    if(m.note===3){ totS+=g; return; }
+    totA+=g;
+    byNote[pyrNote(m.note)]+=g;
+    byDir[m.dir]=(byDir[m.dir]||0)+g;
+  });
+  return {totA,totS,cost,byNote,byDir};
+}
+
+function renderBlend(){
+  const f=curF();
+  const rowsBox=document.getElementById("rowsBox");
+  const cntEl=document.getElementById("blendCnt");
+  document.getElementById("fName").value = f?f.name:"";
+  const n=f?f.rows.length:0;
+  cntEl.style.display=n?"inline-block":"none"; cntEl.textContent=n;
+  rowsBox.innerHTML="";
+  if(!f || !f.rows.length){
+    rowsBox.innerHTML='<div class="panel muted">التركيبة فاضية. أضف مواد من المكتبة (زر ＋) أو من البحث فوق، أو خلّي المصمم يصمملك واحدة.</div>';
+  } else {
+    const c=calc(f);
+    f.rows.forEach((r,ix)=>{
+      const m=mEff(r.m);
+      const pct = c.totA>0 && m.note!==3 ? (r.g/c.totA*100) : 0;
+      const row=document.createElement("div");
+      row.className="frow";
+      row.innerHTML =
+        '<div class="info"><div class="n"><span dir="ltr">'+esc(m.en)+'</span>'+(m.ar?' <span class="muted">'+esc(m.ar)+'</span>':'')+(m.alert?' ⚠️':'')+(m.note===3?' <span class="solvtag">مذيب</span>':'')+'</div>'+
+        '<div class="s">'+noteLbl(m.note)+' · '+esc(DIRS[m.dir])+(m.note!==3?' · '+fmt(pct)+'%':'')+(m.price!=null?' · '+fmt(r.g*m.price)+' ج':'')+'</div></div>'+
+        '<input type="number" min="0" step="0.5" value="'+r.g+'" data-g="'+ix+'">'+
+        '<button class="rm" data-rm="'+ix+'">✕</button>';
+      rowsBox.appendChild(row);
+    });
+    rowsBox.querySelectorAll("[data-g]").forEach(inp=>{
+      inp.onchange=()=>{const f2=curF(); const v=parseFloat(inp.value); f2.rows[+inp.dataset.g].g=(isNaN(v)||v<0)?0:v; save(); renderBlend(); renderFSel();};
+    });
+    rowsBox.querySelectorAll("[data-rm]").forEach(b=>{
+      b.onclick=()=>{const f2=curF(); f2.rows.splice(+b.dataset.rm,1); save(); renderBlend(); renderFSel();};
+    });
+  }
+  renderResults();
+}
+
+function bar(label, pct, color){
+  return '<div class="barwrap"><div class="lbl"><span>'+label+'</span><b>'+fmt(pct)+'%</b></div><div class="bar"><i style="width:'+Math.min(100,pct)+'%;background:'+color+'"></i></div></div>';
+}
+function renderResults(){
+  const f=curF();
+  const pyr=document.getElementById("pyrBars"), dirB=document.getElementById("dirBars"),
+        dom=document.getElementById("domLine"), costBox=document.getElementById("costBox");
+  if(!f || !f.rows.length){ pyr.innerHTML=""; dirB.innerHTML=""; dom.textContent=""; costBox.innerHTML=""; updateBatch(); return; }
+  const c=calc(f);
+  if(c.totA<=0){ pyr.innerHTML='<div class="muted">مفيش مواد عطرية في التركيبة لسه.</div>'; dirB.innerHTML=""; dom.textContent=""; }
+  else{
+    const lbls=["قمة","قلب","قاعدة"], cols=["#ffd166","#ef8354","#9d6b53"];
+    pyr.innerHTML = lbls.map((L,i)=>bar(L, c.byNote[i]/c.totA*100, cols[i])).join("");
+    const entries=Object.entries(c.byDir).sort((a,b)=>b[1]-a[1]);
+    dirB.innerHTML = entries.map(([d,g])=>{
+      const di=+d;
+      return bar(esc(DIRS[di]), g/c.totA*100, DIR_COLORS[di]||"#6c757d");
+    }).join("");
+    const top=entries.slice(0,2).map(([d,g])=>esc(DIRS[+d])+" "+fmt(g/c.totA*100)+"%");
+    dom.textContent = top.length? "الاتجاه الغالب: "+top.join(" + ") : "";
+  }
+  const parts=[];
+  parts.push("إجمالي المواد العطرية: <b>"+fmt(c.totA)+"</b> جم");
+  if(c.totS>0) parts.push("مذيبات: <b>"+fmt(c.totS)+"</b> جم");
+  parts.push("التكلفة الإجمالية: <b>"+fmt(c.cost)+"</b> ج");
+  if(c.totA+c.totS>0) parts.push("تكلفة الجرام: <b>"+fmt(c.cost/(c.totA+c.totS))+"</b> ج/جم");
+  costBox.innerHTML=parts.join(" · ");
+  updateBatch();
+}
+
+function updateBatch(){
+  const f=curF();
+  const out=document.getElementById("batchOut");
+  const target=parseFloat(document.getElementById("batchIn").value);
+  if(!f||!f.rows.length||isNaN(target)||target<=0){out.innerHTML="";return;}
+  const c=calc(f);
+  const tot=c.totA+c.totS;
+  if(tot<=0){out.innerHTML="";return;}
+  const k=target/tot;
+  const lines=f.rows.map(r=>{
+    const m=mEff(r.m);
+    return "• "+m.en+(m.ar?" ("+m.ar+")":"")+": "+fmt(r.g*k)+" جم";
+  });
+  out.innerHTML="مقادير تصنيع "+fmt(target)+" جم:<br>"+lines.join("<br>")+"<br>تكلفة الكمية: <b>"+fmt(c.cost*k)+"</b> ج";
+}
+document.getElementById("batchIn").oninput=updateBatch;
+
+/* مشاركة واتساب */
+document.getElementById("waShare").onclick=()=>{
+  const f=curF(); if(!f||!f.rows.length){toast("التركيبة فاضية");return;}
+  const c=calc(f);
+  const L=[];
+  L.push("⚗️ تركيبة: "+f.name);
+  L.push("--------------------");
+  f.rows.forEach(r=>{
+    const m=mEff(r.m);
+    const pct = c.totA>0 && m.note!==3 ? " ("+fmt(r.g/c.totA*100)+"%)" : "";
+    L.push("• "+m.en+(m.ar?" - "+m.ar:"")+": "+fmt(r.g)+" جم"+pct);
+  });
+  L.push("--------------------");
+  if(c.totA>0){
+    L.push("الهرم: قمة "+fmt(c.byNote[0]/c.totA*100)+"% / قلب "+fmt(c.byNote[1]/c.totA*100)+"% / قاعدة "+fmt(c.byNote[2]/c.totA*100)+"%");
+    const top=Object.entries(c.byDir).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([d,g])=>DIRS[+d]+" "+fmt(g/c.totA*100)+"%");
+    L.push("الاتجاه: "+top.join(" + "));
+  }
+  L.push("التكلفة: "+fmt(c.cost)+" ج");
+  window.open("https://wa.me/?text="+encodeURIComponent(L.join("\n")),"_blank");
+};
+
+/* طباعة */
+function buildPrint(){
+  const f=curF(); if(!f||!f.rows.length) return false;
+  const c=calc(f);
+  const p=document.getElementById("printArea");
+  let h="<h2>تركيبة: "+esc(f.name)+"</h2><div>"+new Date().toLocaleDateString("ar-EG")+"</div>";
+  h+="<table><tr><th>المادة</th><th>النوتة</th><th>الاتجاه</th><th>الكمية (جم)</th><th>النسبة %</th></tr>";
+  f.rows.forEach(r=>{
+    const m=mEff(r.m);
+    const pct = c.totA>0 && m.note!==3 ? fmt(r.g/c.totA*100)+"%" : "مذيب";
+    h+="<tr><td>"+esc(m.en)+(m.ar?" - "+esc(m.ar):"")+"</td><td>"+noteLbl(m.note)+"</td><td>"+esc(DIRS[m.dir])+"</td><td>"+fmt(r.g)+"</td><td>"+pct+"</td></tr>";
+  });
+  h+="</table>";
+  if(c.totA>0){
+    h+='<div class="psec"><b>هرم العطر:</b> قمة '+fmt(c.byNote[0]/c.totA*100)+'% · قلب '+fmt(c.byNote[1]/c.totA*100)+'% · قاعدة '+fmt(c.byNote[2]/c.totA*100)+'%</div>';
+    h+='<div class="psec"><b>الاتجاهات:</b> '+Object.entries(c.byDir).sort((a,b)=>b[1]-a[1]).map(([d,g])=>esc(DIRS[+d])+" "+fmt(g/c.totA*100)+"%").join(" · ")+'</div>';
+  }
+  h+='<div class="psec"><b>التكلفة الإجمالية:</b> '+fmt(c.cost)+' ج</div>';
+  p.innerHTML=h;
+  return true;
+}
+document.getElementById("printBtn").onclick=()=>{
+  if(!buildPrint()){toast("التركيبة فاضية");return;}
+  window.print();
+};
+window.addEventListener("beforeprint",buildPrint);
+
+/* نسخ احتياطي / استعادة */
+document.getElementById("backupBtn").onclick=()=>{
+  const blob=new Blob([JSON.stringify(S,null,1)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="نسخة-احتياطية-معمل-العطور.json";
+  a.click();
+  toast("اتنزّلت النسخة ✓");
+};
+document.getElementById("restoreBtn").onclick=()=>document.getElementById("restoreFile").click();
+document.getElementById("restoreFile").onchange=e=>{
+  const file=e.target.files[0]; if(!file) return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    try{
+      const d=JSON.parse(rd.result);
+      if(!d || !Array.isArray(d.formulas)) throw 0;
+      S=d; save(); renderFSel(); renderBlend(); renderLib();
+      toast("اتعادت النسخة ✓");
+    }catch(_){ toast("الملف مش صالح"); }
+  };
+  rd.readAsText(file);
+  e.target.value="";
+};
+
+/* ====== المصمم ====== */
+const d1=document.getElementById("d1"), d2=document.getElementById("d2");
+DIRS.forEach((d,i)=>{
+  if(d==="مذيب / ناقل"||d==="غير محدد") return;
+  const o=document.createElement("option"); o.value=i; o.textContent=d; d1.appendChild(o);
+});
+d1.value = DIRS.indexOf("عنبري");
+{ const o=document.createElement("option"); o.value=-1; o.textContent="بدون"; d2.appendChild(o); }
+DIRS.forEach((d,i)=>{
+  if(d==="مذيب / ناقل"||d==="غير محدد") return;
+  const o=document.createElement("option"); o.value=i; o.textContent=d; d2.appendChild(o);
+});
+document.getElementById("dCnt").oninput=e=>document.getElementById("dCntV").textContent=e.target.value;
+
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+function shuffled(arr,rnd){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+function generate(){
+  const dir1=+d1.value, dir2=+d2.value;
+  const style=document.getElementById("dStyle").value;
+  const cnt=+document.getElementById("dCnt").value;
+  const ratios = style==="light"?[35,35,30] : style==="heavy"?[10,30,60] : [20,30,50];
+  const rnd=mulberry(S.seed*2654435761 % 2147483647);
+  S.seed++; save();
+  const d1n=DIRS[dir1], d2n=dir2>=0?DIRS[dir2]:null;
+  const compat=((COMPAT_NOTE[d1n]||{})[0] && COMPAT_NOTE[d1n] || null);
+  const neutral=[DIRS.indexOf("مسكي"),DIRS.indexOf("زهري"),DIRS.indexOf("خشبي")].filter(x=>x>=0);
+  const used=new Set();
+  const rows=[];
+  const bucketPool=(note)=>{
+    let pool=[];
+    const byD=(di)=>MATS.map((_,i)=>i).filter(i=>{const m=mEff(i);return m.note===note&&m.dir===di&&!used.has(i);});
+    pool=pool.concat(shuffled(byD(dir1),rnd));
+    if(dir2>=0) pool=pool.concat(shuffled(byD(dir2),rnd).slice(0,4));
+    const cl=(compat? (compat[note]||[]) : (COMPAT[d1n]||[])).map(x=>DIRS.indexOf(x)).filter(x=>x>=0);
+    cl.forEach(cd=>pool=pool.concat(shuffled(byD(cd),rnd).slice(0,3)));
+    neutral.forEach(nd=>{ if(nd!==dir1&&nd!==dir2) pool=pool.concat(shuffled(byD(nd),rnd).slice(0,2)); });
+    return pool;
+  };
+  let leftover=0;
+  [0,1,2].forEach(note=>{
+    let share=ratios[note]+leftover; leftover=0;
+    const pool=bucketPool(note);
+    if(!pool.length){ leftover=share; return; }
+    let n=Math.max(1,Math.min(4,Math.round(cnt*share/100),pool.length));
+    const picks=pool.slice(0,n);
+    const per=Math.max(1,Math.round((share/n)*2)/2);
+    picks.forEach(i=>{used.add(i);rows.push({m:i,g:per});});
+  });
+  /* ضمان وجود قاعدة */
+  if(!rows.some(r=>mEff(r.m).note===2)){
+    const cl2=((COMPAT_NOTE[d1n]||{})[2]||COMPAT[d1n]||[]).map(x=>DIRS.indexOf(x));
+    const base=MATS.map((_,i)=>i).filter(i=>{const m=mEff(i);return m.note===2&&!used.has(i)&&[dir1,dir2].concat(cl2).concat(neutral).includes(m.dir);});
+    if(base.length){const i=shuffled(base,rnd)[0];used.add(i);rows.push({m:i,g:10});}
+  }
+  /* خلّي الاتجاه الأساسي هو الغالب */
+  for(let it=0; it<6; it++){
+    const t={}; let tot=0;
+    rows.forEach(r=>{const m=mEff(r.m); if(m.note===3) return; t[m.dir]=(t[m.dir]||0)+r.g; tot+=r.g;});
+    const top=Object.entries(t).sort((a,b)=>b[1]-a[1]);
+    if(!top.length || +top[0][0]===dir1) break;
+    rows.forEach(r=>{ if(mEff(r.m).dir===dir1) r.g=Math.round(r.g*1.25*2)/2; });
+  }
+  const name=d1n+(d2n?" و"+d2n:"")+(style==="light"?" - خفيف":style==="heavy"?" - ثقيل":" - متوازن");
+  const f=mkFormula(name);
+  f.rows=rows; save();
+  renderFSel(); renderBlend();
+  goTab("sec-blend");
+  toast("اتصممت التركيبة ✓ عدّلها براحتك");
+}
+document.getElementById("genBtn").onclick=generate;
+document.getElementById("genAgain").onclick=generate;
+
+/* ====== تشغيل ====== */
+document.getElementById("matCount").textContent = MATS.length+" مادة";
+buildChips(); renderLib(); renderFSel(); renderBlend();
+const h=location.hash.replace('#','');
+if(h==='blend'||h==='design') goTab('sec-'+h);
+if(h==='gen') generate();
+</script>
+</body>
+</html>
